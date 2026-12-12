@@ -1,0 +1,107 @@
+/**
+ * Спільна база модальних вікон (Shared Modal Shell)
+ * Об'єднує базові правила для Секцій 04 (Tech Lab), 05 (Новини) та 06 (Команда).
+ */
+
+.practice-modal,
+.teacher-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.practice-modal.is-open,
+.teacher-modal.is-open {
+    display: flex;
+}
+
+.practice-modal__backdrop,
+.teacher-modal__backdrop,
+.tech-lab-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.tech-lab-modal-backdrop {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Спільні акуратні скролбари тіла модалок */
+.practice-modal__body::-webkit-scrollbar,
+.teacher-modal__body::-webkit-scrollbar,
+.tech-lab-modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.practice-modal__body::-webkit-scrollbar-track,
+.teacher-modal__body::-webkit-scrollbar-track,
+.tech-lab-modal-body::-webkit-scrollbar-track {
+    background: var(--surface-elevated);
+}
+
+.practice-modal__body::-webkit-scrollbar-thumb,
+.teacher-modal__body::-webkit-scrollbar-thumb,
+.tech-lab-modal-body::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 3px;
+}
+
+.practice-modal__body::-webkit-scrollbar-thumb:hover,
+.teacher-modal__body::-webkit-scrollbar-thumb:hover,
+.tech-lab-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* Темна тема (спільний бекдроп і скролбари) */
+html.dark .practice-modal__backdrop,
+html.dark .teacher-modal__backdrop,
+html.dark .tech-lab-modal-backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+html.dark .practice-modal__body::-webkit-scrollbar-track,
+html.dark .teacher-modal__body::-webkit-scrollbar-track,
+html.dark .tech-lab-modal-body::-webkit-scrollbar-track {
+    background: #141815;
+}
+
+html.dark .practice-modal__body::-webkit-scrollbar-thumb,
+html.dark .teacher-modal__body::-webkit-scrollbar-thumb,
+html.dark .tech-lab-modal-body::-webkit-scrollbar-thumb {
+    background: #2C332E;
+}

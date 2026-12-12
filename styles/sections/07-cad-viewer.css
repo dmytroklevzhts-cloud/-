@@ -1,6 +1,6 @@
 /**
  * Секція 07: 3D CAD Showroom (3D-моделювання та інженерна графіка)
- * Дніпровський політехнічний фаховий коледж — 122 «Комп'ютерні науки»
+ * Дніпровський політехнічний фаховий коледж — F3 «Комп'ютерні науки»
  */
 
 .screen-section--cad {
@@ -106,6 +106,7 @@
     width: 100%;
     height: 100%;
     cursor: grab;
+    touch-action: none;
     z-index: 1;
 }
 
@@ -121,19 +122,67 @@
 
 .cad-viewport-footer-bar {
     align-self: stretch;
-    height: 52px;
-    padding: 0 24px;
+    min-height: 56px;
+    padding: 8px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     background: linear-gradient(to top, rgba(239, 236, 246, 0.96) 75%, rgba(239, 236, 246, 0));
     z-index: 3;
+}
+
+.cad-tools-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cad-tool-btn {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--color-text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.cad-tool-btn:hover {
+    border-color: var(--color-design);
+    color: var(--color-design);
+    background-color: #FFFFFF;
+}
+
+.cad-tool-btn--active {
+    background-color: var(--color-design);
+    border-color: var(--color-design);
+    color: #FFFFFF;
+}
+
+.cad-tool-btn--active:hover {
+    background-color: var(--color-design-hover);
+    border-color: var(--color-design-hover);
+    color: #FFFFFF;
+}
+
+.cad-tool-icon {
+    flex-shrink: 0;
 }
 
 .cad-nav-group {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
 .cad-btn-nav {
@@ -407,7 +456,7 @@
 /* Mobile Devices (<= 768px) */
 @media (max-width: 768px) {
     .cad-viewport-card {
-        height: 350px;
+        height: 410px;
         border-radius: 12px;
     }
 
@@ -428,20 +477,35 @@
     }
 
     .cad-viewport-footer-bar {
-        height: auto;
-        padding: 8px 12px;
-        flex-direction: column-reverse;
-        align-items: center;
+        min-height: auto;
+        padding: 8px 10px 10px;
+        flex-direction: column;
+        align-items: stretch;
         gap: 8px;
+    }
+
+    .cad-tools-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+    }
+
+    .cad-tool-btn {
+        height: 40px;
+        min-height: 40px;
+        padding: 0 8px;
+        font-size: 12px;
     }
 
     .cad-nav-group {
         width: 100%;
         justify-content: space-between;
+        gap: 8px;
     }
 
     .cad-btn-nav {
-        min-height: 44px;
+        min-height: 42px;
         padding: 0 14px;
     }
 
@@ -473,11 +537,29 @@
 /* Small Mobile Screens (<= 480px) */
 @media (max-width: 480px) {
     .cad-viewport-card {
-        height: 290px;
+        height: 380px;
     }
 
-    .cad-viewport-footer-bar .cad-viewport-hint {
+    .cad-viewport-header .cad-viewport-hint {
         display: none;
+    }
+
+    .cad-tool-btn {
+        font-size: 11px;
+        gap: 4px;
+        padding: 0 6px;
+    }
+
+    .cad-btn-nav__text {
+        display: none;
+    }
+
+    .cad-btn-nav {
+        min-width: 48px;
+        justify-content: center;
+        display: inline-flex;
+        align-items: center;
+        font-size: 16px;
     }
 
     .cad-models-grid {
@@ -513,20 +595,44 @@ html.dark .cad-viewport-hint {
     color: var(--color-text-muted);
 }
 
+html.dark .cad-tool-btn {
+    background-color: var(--surface-elevated);
+    border-color: var(--border-subtle);
+    color: var(--color-text-muted);
+}
+
+html.dark .cad-tool-btn:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--color-design);
+    color: var(--color-design);
+}
+
+html.dark .cad-tool-btn--active {
+    background-color: var(--color-design);
+    border-color: var(--color-design);
+    color: #121513;
+}
+
+html.dark .cad-tool-btn--active:hover {
+    background-color: var(--color-design-hover);
+    border-color: var(--color-design-hover);
+    color: #FFFFFF;
+}
+
 html.dark .cad-btn-nav {
-    background-color: #1E231F;
-    border-color: var(--color-border);
+    background-color: var(--surface-elevated);
+    border-color: var(--border-subtle);
     color: var(--color-text-main);
 }
 
 html.dark .cad-btn-nav:hover {
-    background-color: #282E29;
+    background-color: var(--surface-hover);
     border-color: var(--color-design);
     color: var(--color-design);
 }
 
 html.dark .cad-model-btn {
-    background-color: #1A1E1B;
+    background-color: var(--surface-subtle);
 }
 
 html.dark .cad-model-btn:hover {

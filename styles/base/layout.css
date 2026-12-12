@@ -16,10 +16,6 @@ body {
     transition: background-color var(--transition-normal);
 }
 
-html.dark body {
-    background-color: #121513;
-}
-
 /* Base section container */
 .screen-section {
     width: 100%;

@@ -22,11 +22,17 @@
     --color-software-light: #EAF0EA;
     --color-software-hover: #2c5e51;
 
-    /* Backgrounds */
+    /* Backgrounds & Surfaces */
     --color-bg-page: #FAFAF7;
     --color-bg-white: #FFFFFF;
     --color-bg-neutral: #EEEFE8;
     --color-bg-neutral-light: #F4F4EF;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F8FAFC;
+    --surface-elevated: #F1F5F9;
+    --surface-hover: #F4F4EF;
+    --border-subtle: rgba(32, 38, 34, 0.08);
+    --border-strong: rgba(32, 38, 34, 0.16);
 
     /* Typography */
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -77,6 +83,12 @@ html.dark {
     --color-bg-white: #161A17;
     --color-bg-neutral: #1E231F;
     --color-bg-neutral-light: #1A1E1B;
+    --surface-card: #161A17;
+    --surface-subtle: #1A1E1B;
+    --surface-elevated: #222723;
+    --surface-hover: #232824;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
 
     --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.45);
     --shadow-hover: 0 8px 30px rgba(167, 139, 250, 0.22);

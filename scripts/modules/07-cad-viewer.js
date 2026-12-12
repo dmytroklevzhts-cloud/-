@@ -1,141 +1,68 @@
 /**
- * Дніпровський політехнічний фаховий коледж
- * Інтерактивний 3D Showroom для Секції 07 (3D-моделювання)
- * 8 студентських робіт: плавний 3D-слайдер (горизонтальне переміщення моделей у просторі).
+ * Секція 07: Інтерактивний 3D CAD Showroom (Three.js)
+ * Особливості:
+ * - Ліниве завантаження Three.js + OrbitControls + STLLoader при наближенні до секції
+ * - Автопауза WebGL-рендерингу поза viewport і при прихованій вкладці
+ * - Кешування геометрії та EdgesGeometry без витоків GPU-пам'яті
+ * - Локальна обробка клавіатури (тільки коли Секція 07 у полі зору)
  */
 
+import { CAD_MODELS } from '../data/cad-models.js';
+import { onFirstVisible, observeVisibility } from '../core/viewport.js';
+import { loadThreeBundle } from '../core/loader.js';
+
 export function initCadViewer() {
-    const section7 = document.getElementById("section-7");
+    const section7 = document.getElementById('section-7');
     if (!section7) return;
 
-    let initialized = false;
+    let started = false;
 
-    function startViewer() {
-        if (initialized) return;
-        initialized = true;
-        initCadViewerInternal();
+    async function startViewer() {
+        if (started) return;
+        started = true;
+
+        const loadingOverlay = document.getElementById('cad-loading');
+        const loadingText = document.getElementById('cad-loading-text');
+        if (loadingOverlay) loadingOverlay.style.display = 'flex';
+        if (loadingText) loadingText.textContent = 'Підключення 3D-рушія...';
+
+        try {
+            const THREE = await loadThreeBundle();
+            if (!THREE) throw new Error('Three.js недоступний');
+            initCadViewerInternal(section7, THREE);
+        } catch (err) {
+            console.error('[CadViewer] Помилка ініціалізації 3D:', err);
+            if (loadingText) loadingText.textContent = 'Не вдалося завантажити 3D-переглядач.';
+            started = false;
+        }
     }
 
-    // Відкладений старт через IntersectionObserver
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    observer.disconnect();
-                    startViewer();
-                }
-            });
-        }, {
-            rootMargin: "400px 0px",
-            threshold: 0.01
-        });
+    onFirstVisible(section7, startViewer, { rootMargin: '450px 0px', threshold: 0.01 });
 
-        observer.observe(section7);
-
-        // Якщо перехід відбувся за прямим хешем
-        if (window.location.hash === "#section-7") {
-            startViewer();
-        }
-
-        // Або якщо клікнули по навігаційній пігулці 07
-        const pill7 = document.querySelector(".site-header__pill[data-section='section-7']");
-        if (pill7) {
-            pill7.addEventListener("click", () => startViewer(), { once: true });
-        }
-    } else {
+    if (window.location.hash === '#section-7') {
         startViewer();
+    }
+
+    const pill7 = document.querySelector(".site-header__pill[data-section='section-7']");
+    if (pill7) {
+        pill7.addEventListener('click', startViewer, { once: true });
     }
 }
 
-function initCadViewerInternal() {
-    // 8 студентських 3D-робіт
-    const CAD_MODELS = [
-        {
-            id: 1,
-            file: 'models/1.stl',
-            name: 'Модель 01: Маяк та човен',
-            shortName: 'Маяк та човен',
-            category: 'Сюжетна 3D-композиція',
-            desc: 'Морська сюжетна діорама: восьмигранний маяк із оглядовим балконом і ліхтарем, кам’яна основа, пірс із огороджувальними ланцюгами та пришвартований моторний катер.'
-        },
-        {
-            id: 2,
-            file: 'models/2.stl',
-            name: 'Модель 02: Відьма з Minecraft',
-            shortName: 'Відьма з Minecraft',
-            category: 'Персонажне воксельне моделювання',
-            desc: 'Воксельний персонаж гри: ступінчастий капелюх із заломленим верхом, характерне блокове обличчя з довгим носом, схрещені в рукавах руки та довга простора мантія.'
-        },
-        {
-            id: 3,
-            file: 'models/3.stl',
-            name: 'Модель 03: Містечко',
-            shortName: 'Містечко',
-            category: 'Архітектурне макетування',
-            desc: 'Просторовий міський ансамбль: дві високі вежі з арковими вікнами та пірамідальними дахами, затишні житлові будинки з димарями, аркові ворота та сходи на мощеній міській терасі.'
-        },
-        {
-            id: 4,
-            file: 'models/4.stl',
-            name: 'Модель 04: Острівець з вітряком',
-            shortName: 'Острівець з вітряком',
-            category: 'Концептуальний ландшафт',
-            desc: 'Фантазійний літаючий острів: напівсферична плавуча основа, традиційний вітряк із чотирма ґратчастими крилами та стилізовані сферичні дерева на краю скелі.'
-        },
-        {
-            id: 5,
-            file: 'models/5.stl',
-            name: 'Модель 05: Замок',
-            shortName: 'Замок',
-            category: 'Фортифікаційна архітектура',
-            desc: 'Укріплена середньовічна фортеця: круглий острів із під’їзним мостом-пандусом, надбрамна вежа з арковим порталом, кутові башти зі шпилями, зубчасті мури та вічнозелені ялинки біля входу.'
-        },
-        {
-            id: 6,
-            file: 'models/6.stl',
-            name: 'Модель 06: Скелет з Minecraft',
-            shortName: 'Скелет з Minecraft',
-            category: 'Персонажне воксельне моделювання',
-            desc: 'Кубічна анатомія класичного ігрового моба: рельєфна грудна клітка з ребрами, характерний череп із прорізами очей і рота та блоковий лук у руках.'
-        },
-        {
-            id: 7,
-            file: 'models/7.stl',
-            name: 'Модель 07: Настільна лампа',
-            shortName: 'Настільна лампа',
-            category: 'Предметний інтер’єрний дизайн',
-            desc: 'Витончений настільний світильник: профільована кругла підставка, плавна керамічна ніжка тіла обертання з вузькою шийкою та конічний абажур із внутрішньою хрестовиною кріплення.'
-        },
-        {
-            id: 8,
-            file: 'models/8.stl',
-            name: 'Модель 08: Дім серед лісу',
-            shortName: 'Дім серед лісу',
-            category: 'Ландшафтно-середовищний дизайн',
-            desc: 'Затишна лісова садиба: двоповерховий будинок із двосхилим дахом та воротами, композиція з дерев’яних діжок різного калібру, оточення зі стилізованих ялинок та кулястих листяних дерев.'
-        }
-    ];
-
-    if (typeof THREE === 'undefined') {
-        console.warn('Three.js не знайдено.');
-        return;
-    }
-
+function initCadViewerInternal(section7, THREE) {
     const container = document.getElementById('cad-canvas-wrap');
     const canvas = document.getElementById('cad-canvas');
     if (!container || !canvas) return;
 
-    // Сцена
     const scene = new THREE.Scene();
 
-    // Рендерер
     const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
+        canvas,
         alpha: true,
         antialias: true,
         powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
 
@@ -149,18 +76,21 @@ function initCadViewerInternal() {
     const initialSize = getContainerSize();
     renderer.setSize(initialSize.w, initialSize.h);
 
-    // Камера
-    const camera = new THREE.PerspectiveCamera(40, initialSize.w / initialSize.h, 0.1, 100);
+    const getAdaptiveFov = (w) => (w < 480 ? 50 : w < 768 ? 44 : 40);
+    const camera = new THREE.PerspectiveCamera(getAdaptiveFov(initialSize.w), initialSize.w / initialSize.h, 0.1, 100);
     const DEFAULT_CAMERA_POS = new THREE.Vector3(3.6, 2.6, 4.2);
     camera.position.copy(DEFAULT_CAMERA_POS);
 
-    // OrbitControls
+    const prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+
     let controls = null;
     if (typeof THREE.OrbitControls !== 'undefined') {
         controls = new THREE.OrbitControls(camera, canvas);
         controls.enableDamping = true;
         controls.dampingFactor = 0.05;
-        controls.autoRotate = true;
+        controls.autoRotate = !prefersReducedMotion;
         controls.autoRotateSpeed = 1.0;
         controls.enableZoom = true;
         controls.minDistance = 1.8;
@@ -181,27 +111,43 @@ function initCadViewerInternal() {
     fillLight.position.set(-6, -2, -4);
     scene.add(fillLight);
 
-    // Фірмове акцентне світло коледжу (#6453A3)
     const rimLight = new THREE.PointLight(0x6453A3, 1.4, 15);
     rimLight.position.set(2, 4, -4);
     scene.add(rimLight);
 
-    // Координатна сітка підлоги
-    const gridHelper = new THREE.GridHelper(6, 24, 0x6453A3, 0xd0cce0);
-    gridHelper.position.y = -1.45;
-    gridHelper.material.opacity = 0.35;
-    gridHelper.material.transparent = true;
-    scene.add(gridHelper);
+    let gridHelper = null;
+    let currentGridY = -1.45;
 
-    // Стан переглядача
+    function buildGrid(isDark) {
+        if (gridHelper) {
+            scene.remove(gridHelper);
+            gridHelper.geometry.dispose();
+            if (Array.isArray(gridHelper.material)) {
+                gridHelper.material.forEach((m) => m.dispose());
+            } else {
+                gridHelper.material.dispose();
+            }
+        }
+        const centerColor = isDark ? 0x8b5cf6 : 0x6453a3;
+        const lineColor = isDark ? 0x322d4a : 0xd0cce0;
+        gridHelper = new THREE.GridHelper(6, 24, centerColor, lineColor);
+        gridHelper.position.y = currentGridY;
+        gridHelper.material.opacity = isDark ? 0.42 : 0.35;
+        gridHelper.material.transparent = true;
+        scene.add(gridHelper);
+    }
+
     let currentIndex = 0;
-    let geometryCache = {};
+    let loadRequestToken = 0;
+    const modelCache = new Map(); // file -> { geometry, edgesGeom, size, scale, gridY }
     let activeModelGroup = null;
-
-    // Стан анімації 3D-слайдера
     let activeSlide = null;
+    let isWireframeMode = false;
 
-    // Суцільний твердотільний матеріал (без прозорості)
+    // Управління життєвим циклом WebGL rAF (пауза поза viewport та при згорнутій вкладці)
+    let isSectionVisible = true;
+    let rafId = null;
+
     const cadMaterial = new THREE.MeshStandardMaterial({
         color: 0xded8f6,
         metalness: 0.84,
@@ -214,222 +160,213 @@ function initCadViewerInternal() {
         opacity: 0.45
     });
 
-    // Оновлення інформації в правому сайдбарі
-    function updateSidebarInfo(model, direction) {
-        const detailsContainer = document.getElementById('cad-active-details');
-        const titleEl = document.getElementById('cad-active-title');
-        const catEl = document.getElementById('cad-active-category');
-        const descEl = document.getElementById('cad-active-desc');
-        const headerNameEl = document.getElementById('cad-active-header-name');
-        const counterEl = document.getElementById('cad-model-counter');
+    function syncThemeToScene() {
+        const isDark = document.documentElement.classList.contains('dark');
+        cadMaterial.color.setHex(isDark ? 0xcfc7f5 : 0xded8f6);
+        cadMaterial.roughness = isDark ? 0.24 : 0.28;
+        edgesMaterial.color.setHex(isDark ? 0xa78bfa : 0x483a80);
+        edgesMaterial.opacity = isWireframeMode ? 0.85 : (isDark ? 0.5 : 0.45);
+        rimLight.color.setHex(isDark ? 0xa78bfa : 0x6453a3);
+        rimLight.intensity = isDark ? 2.0 : 1.4;
+        ambientLight.intensity = isDark ? 0.85 : 0.75;
+        buildGrid(isDark);
+    }
 
-        // Оновлюємо активну кнопку в сітці
-        const buttons = document.querySelectorAll('.cad-model-btn');
-        buttons.forEach((btn, idx) => {
-            if (idx === (model.id - 1)) {
-                btn.classList.add('cad-model-btn--active');
-            } else {
-                btn.classList.remove('cad-model-btn--active');
-            }
+    syncThemeToScene();
+
+    if ('MutationObserver' in window) {
+        const themeObserver = new MutationObserver(() => syncThemeToScene());
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    // Кеш DOM-елементів сайдбару
+    const detailsContainer = document.getElementById('cad-active-details');
+    const titleEl = document.getElementById('cad-active-title');
+    const catEl = document.getElementById('cad-active-category');
+    const descEl = document.getElementById('cad-active-desc');
+    const headerNameEl = document.getElementById('cad-active-header-name');
+    const counterEl = document.getElementById('cad-model-counter');
+    const loadingOverlay = document.getElementById('cad-loading');
+    const loadingText = document.getElementById('cad-loading-text');
+    let modelButtons = [];
+
+    function updateSidebarInfo(model, direction) {
+        modelButtons.forEach((btn, idx) => {
+            btn.classList.toggle('cad-model-btn--active', idx === model.id - 1);
         });
 
-        if (counterEl) counterEl.textContent = '0' + model.id + ' / 0' + CAD_MODELS.length;
+        if (counterEl) counterEl.textContent = `0${model.id} / 0${CAD_MODELS.length}`;
 
-        // Плавна спрямована анімація тексту (відповідає напрямку 3D-слайдера)
-        if (detailsContainer) {
-            const slideClass = (direction >= 0) ? 'cad-details--slide-left' : 'cad-details--slide-right';
-            detailsContainer.classList.add(slideClass);
-
-            setTimeout(() => {
-                if (titleEl) titleEl.textContent = model.name;
-                if (catEl) catEl.textContent = model.category;
-                if (descEl) descEl.textContent = model.desc;
-                if (headerNameEl) {
-                    headerNameEl.textContent = '3D МОДЕЛЬ 0' + model.id + ' • ' + model.category.toUpperCase();
-                }
-                detailsContainer.classList.remove(slideClass);
-            }, 120);
-        } else {
+        const applyText = () => {
             if (titleEl) titleEl.textContent = model.name;
             if (catEl) catEl.textContent = model.category;
             if (descEl) descEl.textContent = model.desc;
-            if (headerNameEl) headerNameEl.textContent = '3D МОДЕЛЬ 0' + model.id + ' • ' + model.category.toUpperCase();
+            if (headerNameEl) {
+                headerNameEl.textContent = `3D МОДЕЛЬ 0${model.id} • ${model.category.toUpperCase()}`;
+            }
+        };
+
+        if (detailsContainer) {
+            const slideClass = direction >= 0 ? 'cad-details--slide-left' : 'cad-details--slide-right';
+            detailsContainer.classList.add(slideClass);
+            setTimeout(() => {
+                applyText();
+                detailsContainer.classList.remove(slideClass);
+            }, 120);
+        } else {
+            applyText();
         }
     }
 
-    // Підготовка та корекція орієнтації моделі
-    function prepareGeometry(geometry) {
-        if (!geometry.userData.oriented) {
-            geometry.rotateX(-Math.PI / 2);
-            geometry.computeVertexNormals();
-            geometry.center();
-            geometry.userData.oriented = true;
-        }
-    }
-
-    // Створення нової групи моделі (Mesh + Edges)
-    function createModelGroup(geometry) {
-        const group = new THREE.Group();
-
+    function prepareCachedAsset(geometry) {
+        geometry.rotateX(-Math.PI / 2);
+        geometry.computeVertexNormals();
+        geometry.center();
         geometry.computeBoundingBox();
-        const bbox = geometry.boundingBox;
+
         const size = new THREE.Vector3();
-        bbox.getSize(size);
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const targetSize = 2.6;
-        const scale = targetSize / (maxDim || 1);
+        geometry.boundingBox.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 2.6 / maxDim;
+        const gridY = -(size.y * scale) / 2 - 0.02;
 
-        const mesh = new THREE.Mesh(geometry, cadMaterial);
-        mesh.scale.set(scale, scale, scale);
-
+        // EdgesGeometry будується ОДИН раз і перевикористовується (0 витоків пам'яті GPU)
         const edgesGeom = new THREE.EdgesGeometry(geometry, 26);
-        const edges = new THREE.LineSegments(edgesGeom, edgesMaterial);
+
+        return { geometry, edgesGeom, size, scale, gridY };
+    }
+
+    function createModelGroup(asset) {
+        const group = new THREE.Group();
+        const mesh = new THREE.Mesh(asset.geometry, cadMaterial);
+        mesh.scale.set(asset.scale, asset.scale, asset.scale);
+
+        const edges = new THREE.LineSegments(asset.edgesGeom, edgesMaterial);
         mesh.add(edges);
 
         group.add(mesh);
-        group.userData = {
-            size: size,
-            scale: scale,
-            gridY: - (size.y * scale) / 2 - 0.02
-        };
-
+        group.userData = { gridY: asset.gridY };
         return group;
     }
 
-    // Відображення геометрії з 3D-слайдером
-    function displayGeometry(geometry, model, direction = 1) {
-        prepareGeometry(geometry);
+    function displayAsset(asset, model, direction = 1) {
+        const newGroup = createModelGroup(asset);
 
-        const newGroup = createModelGroup(geometry);
-
-        // Якщо це перший запуск (або немає попередньої моделі) — показуємо одразу в центрі
         if (!activeModelGroup || direction === 0) {
             if (activeModelGroup) scene.remove(activeModelGroup);
             newGroup.position.set(0, 0, 0);
             scene.add(newGroup);
             activeModelGroup = newGroup;
-            gridHelper.position.y = newGroup.userData.gridY;
+            currentGridY = asset.gridY;
+            if (gridHelper) gridHelper.position.y = currentGridY;
             updateSidebarInfo(model, 0);
-
-            const loadingOverlay = document.getElementById('cad-loading');
             if (loadingOverlay) loadingOverlay.style.display = 'none';
             return;
         }
 
-        // Якщо попередня анімація ще триває — миттєво завершуємо її
         if (activeSlide) {
             if (activeSlide.outgoingGroup) scene.remove(activeSlide.outgoingGroup);
             activeSlide.incomingGroup.position.set(0, 0, 0);
             activeSlide = null;
         }
 
-        // Розраховуємо вектор зміщення вздовж горизонтальної осі огляду камери
-        // Завдяки цьому нова модель ЗАВЖДИ виїжджає справа наліво або зліва направо
         const camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
         camRight.y = 0;
         camRight.normalize();
 
-        const slideDistance = 5.2; // відстань для повного виїзду за межі сцени
-        const offsetVec = camRight.clone().multiplyScalar(slideDistance * direction);
-
-        // Початкова позиція нової моделі: за межами сцени з потрібного боку
+        const offsetVec = camRight.clone().multiplyScalar(5.2 * direction);
         newGroup.position.copy(offsetVec);
         scene.add(newGroup);
 
         const outgoing = activeModelGroup;
-        const incoming = newGroup;
-        activeModelGroup = incoming;
+        activeModelGroup = newGroup;
 
-        // Запуск плавного 3D-слайдера
         activeSlide = {
             startTime: performance.now(),
             duration: 440,
             outgoingGroup: outgoing,
             outgoingStart: outgoing.position.clone(),
             outgoingEnd: offsetVec.clone().negate(),
-            incomingGroup: incoming,
-            incomingStart: incoming.position.clone(),
+            incomingGroup: newGroup,
+            incomingStart: newGroup.position.clone(),
             incomingEnd: new THREE.Vector3(0, 0, 0),
             startGridY: gridHelper.position.y,
-            endGridY: incoming.userData.gridY
+            endGridY: asset.gridY
         };
 
         updateSidebarInfo(model, direction);
-
-        const loadingOverlay = document.getElementById('cad-loading');
         if (loadingOverlay) loadingOverlay.style.display = 'none';
     }
 
-    // Завантаження моделі за індексом
-    function loadModelByIndex(index, forceDirection) {
-        if (index === currentIndex && activeModelGroup) return;
+    const stlLoader = typeof THREE.STLLoader !== 'undefined' ? new THREE.STLLoader() : null;
 
-        // Визначаємо напрямок слайдера
+    function loadModelByIndex(index, forceDirection) {
+        const wrapped = ((index % CAD_MODELS.length) + CAD_MODELS.length) % CAD_MODELS.length;
+        if (wrapped === currentIndex && activeModelGroup) return;
+
         let direction = 1;
         if (forceDirection !== undefined) {
             direction = forceDirection;
+        } else if (currentIndex === CAD_MODELS.length - 1 && wrapped === 0) {
+            direction = 1;
+        } else if (currentIndex === 0 && wrapped === CAD_MODELS.length - 1) {
+            direction = -1;
         } else {
-            // Круговий перехід (1 -> 8 або 8 -> 1)
-            if (currentIndex === CAD_MODELS.length - 1 && index === 0) {
-                direction = 1;
-            } else if (currentIndex === 0 && index === CAD_MODELS.length - 1) {
-                direction = -1;
-            } else {
-                direction = (index >= currentIndex) ? 1 : -1;
-            }
+            direction = wrapped >= currentIndex ? 1 : -1;
         }
 
-        if (index < 0) index = CAD_MODELS.length - 1;
-        if (index >= CAD_MODELS.length) index = 0;
-        currentIndex = index;
-
+        currentIndex = wrapped;
         const model = CAD_MODELS[currentIndex];
-        const loadingOverlay = document.getElementById('cad-loading');
-        const loadingText = document.getElementById('cad-loading-text');
+        const reqToken = ++loadRequestToken;
 
-        if (loadingOverlay && !geometryCache[model.file]) {
-            loadingOverlay.style.display = 'flex';
-            if (loadingText) loadingText.textContent = 'Завантаження: ' + model.shortName + '...';
-        }
-
-        if (geometryCache[model.file]) {
-            displayGeometry(geometryCache[model.file], model, direction);
+        const cached = modelCache.get(model.file);
+        if (cached) {
+            displayAsset(cached, model, direction);
             return;
         }
 
-        if (typeof THREE.STLLoader === 'undefined') {
-            console.error('STLLoader не знайдено.');
+        if (loadingOverlay) {
+            loadingOverlay.style.display = 'flex';
+            if (loadingText) loadingText.textContent = `Завантаження: ${model.shortName}...`;
+        }
+
+        if (!stlLoader) {
+            console.error('[CadViewer] STLLoader недоступний.');
             if (loadingOverlay) loadingOverlay.style.display = 'none';
             return;
         }
 
-        const loader = new THREE.STLLoader();
-        loader.load(
+        stlLoader.load(
             model.file,
-            function (geometry) {
-                geometryCache[model.file] = geometry;
-                displayGeometry(geometry, model, direction);
-            },
-            function (xhr) {
-                if (xhr.lengthComputable && loadingText) {
-                    const percent = Math.round((xhr.loaded / xhr.total) * 100);
-                    loadingText.textContent = 'Завантаження: ' + model.shortName + ' (' + percent + '%)...';
+            (geometry) => {
+                const asset = prepareCachedAsset(geometry);
+                modelCache.set(model.file, asset);
+                // Якщо юзер вже встиг перемкнути на іншу модель — не перетираємо поточну
+                if (reqToken === loadRequestToken) {
+                    displayAsset(asset, model, direction);
                 }
             },
-            function (err) {
-                console.error('Помилка завантаження ' + model.file + ':', err);
-                if (loadingOverlay) loadingOverlay.style.display = 'none';
+            (xhr) => {
+                if (reqToken === loadRequestToken && xhr.lengthComputable && loadingText) {
+                    const percent = Math.round((xhr.loaded / xhr.total) * 100);
+                    loadingText.textContent = `Завантаження: ${model.shortName} (${percent}%)...`;
+                }
+            },
+            (err) => {
+                console.error(`[CadViewer] Помилка завантаження ${model.file}:`, err);
+                if (reqToken === loadRequestToken && loadingOverlay) {
+                    loadingOverlay.style.display = 'none';
+                }
             }
         );
     }
 
-    // Генерація 8 кнопок моделей у правій панелі
     function renderModelButtons() {
         const grid = document.getElementById('cad-models-grid');
         if (!grid) return;
 
-        grid.innerHTML = '';
-        CAD_MODELS.forEach((m, idx) => {
+        grid.textContent = '';
+        modelButtons = CAD_MODELS.map((m, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'cad-model-btn' + (idx === 0 ? ' cad-model-btn--active' : '');
@@ -438,72 +375,116 @@ function initCadViewerInternal() {
                 <span class="cad-model-btn__num">0${m.id}</span>
                 <span class="cad-model-btn__name">${m.shortName}</span>
             `;
-            btn.addEventListener('click', function () {
-                loadModelByIndex(idx);
-            });
+            btn.addEventListener('click', () => loadModelByIndex(idx));
             grid.appendChild(btn);
+            return btn;
         });
     }
 
     renderModelButtons();
 
-    // Кнопки навігації: Попередня / Наступна зі збереженням напрямку
     const prevBtn = document.getElementById('cad-prev-btn');
     const nextBtn = document.getElementById('cad-next-btn');
+    const rotateBtn = document.getElementById('cad-btn-rotate');
+    const wireframeBtn = document.getElementById('cad-btn-wireframe');
+    const resetBtn = document.getElementById('cad-btn-reset');
 
-    if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-            loadModelByIndex(currentIndex - 1, -1);
-        });
+    if (prevBtn) prevBtn.addEventListener('click', () => loadModelByIndex(currentIndex - 1, -1));
+    if (nextBtn) nextBtn.addEventListener('click', () => loadModelByIndex(currentIndex + 1, 1));
+
+    function updateRotateButtonState() {
+        if (!rotateBtn || !controls) return;
+        const active = Boolean(controls.autoRotate);
+        rotateBtn.classList.toggle('cad-tool-btn--active', active);
+        rotateBtn.setAttribute('aria-pressed', String(active));
     }
 
-    if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-            loadModelByIndex(currentIndex + 1, 1);
-        });
+    function toggleAutoRotate() {
+        if (!controls) return;
+        controls.autoRotate = !controls.autoRotate;
+        updateRotateButtonState();
     }
 
-    // Скидання ракурсу подвійним кліком
-    canvas.addEventListener('dblclick', function () {
+    function toggleWireframe() {
+        isWireframeMode = !isWireframeMode;
+        cadMaterial.wireframe = isWireframeMode;
+        cadMaterial.transparent = isWireframeMode;
+        cadMaterial.opacity = isWireframeMode ? 0.32 : 1.0;
+        const isDark = document.documentElement.classList.contains('dark');
+        edgesMaterial.opacity = isWireframeMode ? 0.85 : (isDark ? 0.5 : 0.45);
+        if (wireframeBtn) {
+            wireframeBtn.classList.toggle('cad-tool-btn--active', isWireframeMode);
+            wireframeBtn.setAttribute('aria-pressed', String(isWireframeMode));
+        }
+    }
+
+    function resetCameraView() {
         camera.position.copy(DEFAULT_CAMERA_POS);
-        if (controls) controls.target.set(0, 0, 0);
-    });
+        if (controls) {
+            controls.target.set(0, 0, 0);
+            controls.update();
+        }
+    }
 
-    // Навігація клавіатурою
-    window.addEventListener('keydown', function (e) {
-        if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+    updateRotateButtonState();
+    if (rotateBtn) rotateBtn.addEventListener('click', toggleAutoRotate);
+    if (wireframeBtn) wireframeBtn.addEventListener('click', toggleWireframe);
+    if (resetBtn) resetBtn.addEventListener('click', resetCameraView);
+
+    canvas.addEventListener('dblclick', resetCameraView);
+
+    // Клавіатура працює ТІЛЬКИ коли Секція 07 у полі зору і немає відкритих модалок
+    window.addEventListener('keydown', (e) => {
+        if (!isSectionVisible || document.querySelector('.is-open')) return;
+        const activeTag = document.activeElement?.tagName;
+        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
         if (e.key === 'ArrowRight') {
             loadModelByIndex(currentIndex + 1, 1);
         } else if (e.key === 'ArrowLeft') {
             loadModelByIndex(currentIndex - 1, -1);
         } else if (e.key === ' ') {
-            if (controls) controls.autoRotate = !controls.autoRotate;
+            if (activeTag === 'BUTTON' || activeTag === 'A') return;
+            toggleAutoRotate();
             e.preventDefault();
         }
     });
 
-    // Ресайз
     function onResize() {
         const s = getContainerSize();
         if (s.w === 0 || s.h === 0) return;
+        camera.fov = getAdaptiveFov(s.w);
         camera.aspect = s.w / s.h;
         camera.updateProjectionMatrix();
         renderer.setSize(s.w, s.h);
     }
-    window.addEventListener('resize', onResize);
 
-    // Анімаційний цикл: рендер, обертання та плавне переміщення 3D-слайдера
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(onResize).observe(container);
+    }
+    window.addEventListener('resize', onResize, { passive: true });
+
+    function startLoop() {
+        if (rafId !== null || !isSectionVisible || document.hidden) return;
+        rafId = requestAnimationFrame(animate);
+    }
+
+    function stopLoop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
     function animate() {
-        requestAnimationFrame(animate);
+        rafId = null;
+        if (!isSectionVisible || document.hidden) return;
 
-        // Обробка 3D-слайдера
         if (activeSlide) {
             const elapsed = performance.now() - activeSlide.startTime;
             const t = Math.min(1.0, elapsed / activeSlide.duration);
-            // easeOutCubic (плавне плавне гальмування наприкінці)
             const p = 1 - Math.pow(1 - t, 3);
 
-            // Виїзд старої моделі за межі сцени
             if (activeSlide.outgoingGroup) {
                 activeSlide.outgoingGroup.position.lerpVectors(
                     activeSlide.outgoingStart,
@@ -511,33 +492,47 @@ function initCadViewerInternal() {
                     p
                 );
             }
-
-            // Заїзд нової моделі на сцену
             activeSlide.incomingGroup.position.lerpVectors(
                 activeSlide.incomingStart,
                 activeSlide.incomingEnd,
                 p
             );
-
-            // Плавне ковзання сітки підлоги
-            gridHelper.position.y = activeSlide.startGridY + (activeSlide.endGridY - activeSlide.startGridY) * p;
+            currentGridY = activeSlide.startGridY + (activeSlide.endGridY - activeSlide.startGridY) * p;
+            if (gridHelper) gridHelper.position.y = currentGridY;
 
             if (t >= 1.0) {
-                // Завершення слайду
-                if (activeSlide.outgoingGroup) {
-                    scene.remove(activeSlide.outgoingGroup);
-                }
+                if (activeSlide.outgoingGroup) scene.remove(activeSlide.outgoingGroup);
                 activeSlide.incomingGroup.position.set(0, 0, 0);
-                gridHelper.position.y = activeSlide.endGridY;
+                currentGridY = activeSlide.endGridY;
+                if (gridHelper) gridHelper.position.y = currentGridY;
                 activeSlide = null;
             }
         }
 
         if (controls) controls.update();
         renderer.render(scene, camera);
-    }
-    animate();
 
-    // Початкове завантаження (без зміщення, по центру)
+        rafId = requestAnimationFrame(animate);
+    }
+
+    // Автоматична пауза WebGL поза viewport і при перемиканні вкладки
+    observeVisibility(section7, {
+        rootMargin: '150px 0px',
+        onEnter: () => {
+            isSectionVisible = true;
+            startLoop();
+        },
+        onLeave: () => {
+            isSectionVisible = false;
+            stopLoop();
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+    });
+
+    startLoop();
     loadModelByIndex(0, 0);
 }

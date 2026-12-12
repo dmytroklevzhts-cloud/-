@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Дніпровський політехнічний фаховий коледж — спеціальність F3 «Комп’ютерні науки»: освітні програми «Комп’ютерний дизайн» та «Обслуговування програмних систем і комплексів», інтерактивна лабораторія, новини та події, 3D-моделі та команда викладачів.">
+    <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
     <title>Дніпровський політехнічний фаховий коледж — Комп’ютерні науки</title>
     <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,11 +25,34 @@
             } catch (e) {}
         })();
     </script>
-    <!-- Modular CSS Architecture -->
-    <link rel="stylesheet" href="styles/main.css?v=15">
+    <!-- Паралельне завантаження модульних стилів (без каскадної затримки @import) -->
+    <link rel="stylesheet" href="styles/base/variables.css?v=17">
+    <link rel="stylesheet" href="styles/base/reset.css?v=17">
+    <link rel="stylesheet" href="styles/base/typography.css?v=17">
+    <link rel="stylesheet" href="styles/base/layout.css?v=17">
+    <link rel="stylesheet" href="styles/components/header.css?v=17">
+    <link rel="stylesheet" href="styles/components/tags.css?v=17">
+    <link rel="stylesheet" href="styles/components/modal.css?v=17">
+    <link rel="stylesheet" href="styles/sections/01-hero.css?v=17">
+    <link rel="stylesheet" href="styles/sections/02-programs.css?v=17">
+    <link rel="stylesheet" href="styles/sections/03-web-showcase.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/shell.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/algo.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/db-er.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/ai.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/modal.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/responsive.css?v=17">
+    <link rel="stylesheet" href="styles/sections/tech-lab/dark.css?v=17">
+    <link rel="stylesheet" href="styles/sections/05-practice.css?v=17">
+    <link rel="stylesheet" href="styles/sections/06-teachers.css?v=17">
+    <link rel="stylesheet" href="styles/sections/07-cad-viewer.css?v=17">
+    <link rel="stylesheet" href="styles/sections/08-careers.css?v=17">
+    <link rel="stylesheet" href="styles/sections/09-work-spheres.css?v=17">
+    <link rel="stylesheet" href="styles/sections/10-admission.css?v=17">
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Перейти до основного вмісту</a>
 
     <!-- ==========================================================================
          ЄДИНА ЗАКРІПЛЕНА ШАПКА САЙТУ (НАВІГАЦІЯ 01-10 ДЛЯ ВСІХ РОЗДІЛІВ)
@@ -66,9 +93,9 @@
                         <span class="site-header__pill-tooltip">04 Код і системи</span>
                     </a>
                     <a href="#section-5" class="site-header__pill" data-section="section-5"
-                        title="05 / Практика й портфоліо">
+                        title="05 / Новини та події">
                         <span>05</span>
-                        <span class="site-header__pill-tooltip">05 Практика</span>
+                        <span class="site-header__pill-tooltip">05 Новини</span>
                     </a>
                     <a href="#section-6" class="site-header__pill" data-section="section-6"
                         title="06 / Команда викладачів">
@@ -135,6 +162,7 @@
         </div>
     </header>
 
+    <main id="main-content">
 
     <!-- ==========================================================================
          СЕКЦІЯ 01: ГОЛОВНИЙ ЕКРАН (HERO)
@@ -180,7 +208,8 @@
             <div class="hero-photo-card">
                 <div class="hero-photo-card__wrapper">
                     <img src="img/Коледж.webp" alt="Дніпровський політехнічний фаховий коледж"
-                        class="hero-photo-card__img" loading="eager">
+                        width="1600" height="1065" class="hero-photo-card__img" loading="eager"
+                        fetchpriority="high" decoding="async">
                     <div class="hero-photo-card__gradient"></div>
 
                     <div class="hero-photo-card__top">
@@ -256,7 +285,8 @@
                         </div>
                         <div class="section2-card__illustration-wrap">
                             <img src="img/hero_design_illustration.webp" alt="3D ілюстрація Комп'ютерний дизайн"
-                                class="section2-card__illustration">
+                                width="273" height="158" class="section2-card__illustration" loading="lazy"
+                                decoding="async">
                         </div>
                     </div>
 
@@ -329,7 +359,8 @@
                         </div>
                         <div class="section2-card__illustration-wrap">
                             <img src="img/hero_software_illustration.webp" alt="3D ілюстрація Програмні системи"
-                                class="section2-card__illustration">
+                                width="265" height="161" class="section2-card__illustration" loading="lazy"
+                                decoding="async">
                         </div>
                     </div>
 
@@ -433,21 +464,21 @@
                     <div class="deck-card deck-card--slot-front deck-card--active" data-frame-index="0"
                         title="Головний екран (Hero) — клік для перегляду">
                         <img id="deck-img-0" src="img/Figma/frames/1_1.webp" alt="Головний екран макета"
-                            class="deck-card__img">
+                            width="1280" height="910" class="deck-card__img" loading="lazy" decoding="async">
                     </div>
 
                     <!-- Картка 2: Каталог / Контентна сітка -->
                     <div class="deck-card deck-card--slot-mid" data-frame-index="1"
                         title="Контентна сітка та каталог — клік для перегляду">
                         <img id="deck-img-1" src="img/Figma/frames/1_2.webp" alt="Контентна сітка макета"
-                            class="deck-card__img">
+                            width="1280" height="910" class="deck-card__img" loading="lazy" decoding="async">
                     </div>
 
                     <!-- Картка 3: Деталі / Замовлення / Футер -->
                     <div class="deck-card deck-card--slot-back" data-frame-index="2"
                         title="Деталі інтерфейсу та футер — клік для перегляду">
                         <img id="deck-img-2" src="img/Figma/frames/1_3.webp" alt="Деталі та футер макета"
-                            class="deck-card__img">
+                            width="1280" height="910" class="deck-card__img" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
@@ -520,37 +551,6 @@
 
     </section>
 
-    <!-- Повноекранне модальне вікно (Lightbox Modal) -->
-    <div id="showcase-modal" class="showcase-modal">
-        <div class="showcase-modal__overlay"></div>
-        <div class="showcase-modal__container">
-            <div class="showcase-modal__header">
-                <div class="showcase-modal__info">
-                    <h3 id="showcase-modal-title" class="showcase-modal__title">Strawberry — Промо-сайт бренду</h3>
-                    <span id="showcase-modal-author" class="showcase-modal__subtitle">Кадр 01 / 03 · Головний
-                        екран</span>
-                </div>
-                <!-- Модальні кнопки гортання кадрів -->
-                <div class="modal-frame-switch">
-                    <button id="modal-prev-frame" class="btn-modal-action" title="Попередній кадр">← Попередній</button>
-                    <span id="modal-frame-badge" class="modal-frame-badge">Кадр 01 / 03</span>
-                    <button id="modal-next-frame" class="btn-modal-action" title="Наступний кадр">Наступний →</button>
-                </div>
-                <div class="showcase-modal__controls">
-                    <button id="modal-zoom-out" class="btn-modal-action" title="Зменшити">−</button>
-                    <span id="modal-zoom-val" class="modal-zoom-val">100%</span>
-                    <button id="modal-zoom-in" class="btn-modal-action" title="Збільшити">+</button>
-                    <button id="modal-zoom-reset" class="btn-modal-action" title="Скинути масштаб">1:1</button>
-                    <button id="showcase-modal-close" class="btn-modal-close" title="Закрити (Esc)">✕</button>
-                </div>
-            </div>
-            <div class="showcase-modal__body">
-                <img id="showcase-modal-img" src="img/Figma/frames/1_1.webp" alt="Повний знімок кадру"
-                    class="showcase-modal__img">
-            </div>
-        </div>
-    </div>
-
 
     <!-- ==========================================================================
          СЕКЦІЯ 04: КОД І СИСТЕМИ
@@ -604,7 +604,8 @@
         </div>
 
         <!-- Модальне вікно інспектора та теорії для адаптивних екранів (<= 1199px) -->
-        <div class="tech-lab-modal" id="tech-lab-modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="tech-lab-modal" id="tech-lab-modal" aria-hidden="true" role="dialog" aria-modal="true"
+            aria-labelledby="tech-lab-modal-title">
             <div class="tech-lab-modal-backdrop" id="tech-lab-modal-backdrop"></div>
             <div class="tech-lab-modal-dialog">
                 <div class="tech-lab-modal-header">
@@ -624,29 +625,28 @@
 
 
     <!-- ==========================================================================
-         СЕКЦІЯ 05: ПРАКТИКА ТА ПОРТФОЛІО (WAVE SLIDER 20 КЕЙСІВ)
+         СЕКЦІЯ 05: НОВИНИ ТА ПОДІЇ (WAVE SLIDER 12 ПУБЛІКАЦІЙ)
          ========================================================================== -->
     <section id="section-5" class="screen-section screen-section--white">
-        <!-- Верхня панель сайту з номером розділу -->
         <!-- Верхній блок секції (Заголовок, підзаголовок та лічильник з кнопками навігації) -->
         <div class="practice-top-row">
             <div class="practice-title-col">
                 <div class="practice-section-badge">
                     <span class="practice-section-badge__dot"></span>
-                    <span>05 / ПРАКТИЧНА ПІДГОТОВКА</span>
+                    <span>05 / НОВИНИ ТА ПОДІЇ</span>
                 </div>
-                <h2 class="practice-heading">Знання, які стають досвідом.</h2>
+                <h2 class="practice-heading">Новини та події спеціальності.</h2>
             </div>
             <div class="practice-nav-col">
-                <p class="practice-subheading">Живий огляд студентських проєктів, виробничих практик,
-                    наукових перемог та актуальних освітніх подій відділення.</p>
+                <p class="practice-subheading">Актуальні події відділення, студентські досягнення, зустрічі з
+                    IT-індустрією, освітні заходи та живі історії навчання.</p>
                 <!-- Навігація слайдера: Попередня / Лічильник / Наступна -->
                 <div class="wave-nav-controls">
-                    <button id="btn-wave-prev" class="btn-wave-nav" title="Попередній кейс (←)"
-                        aria-label="Попередній кейс">←</button>
+                    <button id="btn-wave-prev" class="btn-wave-nav" title="Попередня новина (←)"
+                        aria-label="Попередня новина">←</button>
                     <span id="wave-counter-val" class="wave-counter-badge">01 / 12</span>
-                    <button id="btn-wave-next" class="btn-wave-nav" title="Наступний кейс (→)"
-                        aria-label="Наступний кейс">→</button>
+                    <button id="btn-wave-next" class="btn-wave-nav" title="Наступна новина (→)"
+                        aria-label="Наступна новина">→</button>
                 </div>
             </div>
         </div>
@@ -683,7 +683,7 @@
     <!-- ==========================================================================
          МОДАЛЬНЕ ВІКНО КЕЙСУ ПРАКТИКИ (СЕКЦІЯ 05)
          ========================================================================== -->
-    <div id="practice-detail-modal" class="practice-modal" role="dialog" aria-modal="true"
+    <div id="practice-detail-modal" class="practice-modal" aria-hidden="true" role="dialog" aria-modal="true"
         aria-labelledby="modal-item-title">
         <div class="practice-modal__backdrop"></div>
         <div class="practice-modal__container">
@@ -705,8 +705,8 @@
                 <!-- Ліва колонка: фото та параметри -->
                 <div class="practice-modal__left">
                     <div class="practice-modal__image-wrap">
-                        <img id="modal-item-img" src="img/practice/1.webp" alt="Кейс практики"
-                            class="practice-modal__img">
+                        <img id="modal-item-img" src="img/practice/1.webp" alt="Ілюстрація новини"
+                            width="1440" height="1080" class="practice-modal__img" loading="lazy" decoding="async">
                     </div>
                     <!-- Поля конкретної статті додаються сюди з modal у scripts/modules/05-practice.js -->
                     <div id="modal-specs-grid" class="practice-modal__specs-grid"></div>
@@ -719,8 +719,8 @@
                         <span id="modal-item-tag" class="practice-modal__tag">ВЕБ-ДИЗАЙН ТА РОЗРОБКА</span>
                         <h2 id="modal-item-title" class="practice-modal__title">Створення адаптивного промо-сайту бренду
                         </h2>
-                        <p id="modal-item-subtitle" class="practice-modal__subtitle">Технологічна практика · 3 курс ·
-                            122 «Комп’ютерні науки»</p>
+                        <p id="modal-item-subtitle" class="practice-modal__subtitle">Подія відділення ·
+                            F3 «Комп’ютерні науки»</p>
                     </div>
 
                     <!-- Інструменти та технології -->
@@ -780,7 +780,7 @@
                 aria-label="Голова циклової комісії: Омельяненко Анна Миколаївна">
                 <div class="spotlight-media">
                     <img id="spotlight-hero-img" src="img/Teacher/1.webp" alt="Омельяненко Анна Миколаївна"
-                        class="spotlight-img">
+                        width="956" height="1280" class="spotlight-img" loading="lazy" decoding="async">
                 </div>
                 <div class="spotlight-overlay"></div>
 
@@ -812,7 +812,7 @@
     <!-- ==========================================================================
          МОДАЛЬНЕ ВІКНО ДОСЬЄ ВИКЛАДАЧА (СЕКЦІЯ 06)
          ========================================================================== -->
-    <div id="teacher-detail-modal" class="teacher-modal" role="dialog" aria-modal="true"
+    <div id="teacher-detail-modal" class="teacher-modal" aria-hidden="true" role="dialog" aria-modal="true"
         aria-labelledby="teacher-modal-name">
         <div class="teacher-modal__backdrop" id="teacher-modal-backdrop"></div>
         <div class="teacher-modal__window">
@@ -824,7 +824,7 @@
                 <!-- Ліва колонка: тільки фото викладача без зайвих колонок -->
                 <div class="teacher-modal__portrait-wrap">
                     <img id="teacher-modal-img" src="img/Teacher/1.webp" alt="Фото викладача"
-                        class="teacher-modal__portrait">
+                        width="956" height="1280" class="teacher-modal__portrait" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Права колонка: повне досьє та дисципліни -->
@@ -919,17 +919,51 @@
                     </div>
                 </div>
 
-                <!-- Нижня панель вікна: лаконічна навігація -->
+                <!-- Нижня панель вікна: інструменти перегляду та навігація -->
                 <div class="cad-viewport-footer-bar">
-                    <div class="cad-viewport-hint">
-                        <span>Масштаб: коліщатко миші • Подвійний клік: вихідний ракурс</span>
+                    <div class="cad-tools-group" role="toolbar" aria-label="Керування 3D-переглядачем">
+                        <button type="button" class="cad-tool-btn cad-tool-btn--active" id="cad-btn-rotate"
+                            aria-pressed="true" title="Автообертання моделі (Пробіл)">
+                            <svg class="cad-tool-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                                <polyline points="21 3 21 9 15 9" />
+                            </svg>
+                            <span class="cad-tool-label">Обертання</span>
+                        </button>
+                        <button type="button" class="cad-tool-btn" id="cad-btn-wireframe" aria-pressed="false"
+                            title="Перемкнути режим каркасної сітки">
+                            <svg class="cad-tool-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M12 2 2 7l10 5 10-5-10-5z" />
+                                <path d="m2 17 10 5 10-5" />
+                                <path d="m2 12 10 5 10-5" />
+                            </svg>
+                            <span class="cad-tool-label">Каркас</span>
+                        </button>
+                        <button type="button" class="cad-tool-btn" id="cad-btn-reset"
+                            title="Скинути ракурс камери (подвійний клік)">
+                            <svg class="cad-tool-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M3 12h3m12 0h3M12 3v3m0 12v3" />
+                            </svg>
+                            <span class="cad-tool-label">Скинути вид</span>
+                        </button>
                     </div>
                     <div class="cad-nav-group">
                         <button type="button" class="cad-btn-nav" id="cad-prev-btn"
-                            title="Попередня модель (Стрілка вліво)">← Попередня</button>
+                            title="Попередня модель (Стрілка вліво)" aria-label="Попередня 3D-модель">
+                            <span aria-hidden="true">←</span><span class="cad-btn-nav__text"> Попередня</span>
+                        </button>
                         <span class="cad-counter-badge" id="cad-model-counter">01 / 08</span>
                         <button type="button" class="cad-btn-nav" id="cad-next-btn"
-                            title="Наступна модель (Стрілка вправо)">Наступна →</button>
+                            title="Наступна модель (Стрілка вправо)" aria-label="Наступна 3D-модель">
+                            <span class="cad-btn-nav__text">Наступна </span><span aria-hidden="true">→</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1132,7 +1166,7 @@
                         <span class="program-tag__dot"></span>
                         <span class="program-tag__text">Для обох програм</span>
                     </div>
-                    <div class="speciality-code-name">122 «Комп’ютерні науки»</div>
+                    <div class="speciality-code-name">F3 «Комп’ютерні науки»</div>
                     <div class="speciality-code-name">121 «Інженерія програмного забезпечення»</div>
                     <div class="speciality-code-name">126 «Інформаційні системи та технології»</div>
                 </div>
@@ -1177,11 +1211,9 @@
 
     </section>
 
-    <!-- Three.js & STL Loader для 3D-моделей (Секція 07) -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
-    <!-- Modular Application Entry Point (ES Modules) -->
+    </main>
+
+    <!-- Modular Application Entry Point (ES Modules; Three.js підвантажується ліниво у Секції 07) -->
     <script type="module" src="scripts/main.js"></script>
 </body>
 

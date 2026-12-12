@@ -324,34 +324,14 @@
 }
 
 /* ==========================================================================
-   МОДАЛЬНЕ ВІКНО ДОСЬЄ ВИКЛАДАЧА (.teacher-modal)
+   МОДАЛЬНЕ ВІКНО ДОСЬЄ ВИКЛАДАЧА (.teacher-modal) — база у components/modal.css
    ========================================================================== */
 .teacher-modal {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 999999;
-    display: none;
-    align-items: center;
-    justify-content: center;
     padding: 24px;
-    box-sizing: border-box;
-}
-
-.teacher-modal.is-open {
-    display: flex;
 }
 
 .teacher-modal__backdrop {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    animation: teacherModalFadeIn 0.25s ease-out forwards;
+    animation: modalFadeIn 0.25s ease-out forwards;
 }
 
 .teacher-modal__window {
@@ -360,26 +340,16 @@
     width: 1040px;
     max-width: 95vw;
     max-height: 88vh;
-    background: #FFFFFF;
+    background: var(--surface-card);
     border-radius: 24px;
     box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.45),
                 0 0 0 1px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    animation: teacherModalScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     box-sizing: border-box;
     padding: 36px 40px;
-}
-
-@keyframes teacherModalFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes teacherModalScaleIn {
-    from { opacity: 0; transform: scale(0.96) translateY(12px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 /* Кнопка закриття у куті */
@@ -418,17 +388,6 @@
     overflow-y: auto;
     max-height: calc(88vh - 72px);
     box-sizing: border-box;
-}
-
-.teacher-modal__body::-webkit-scrollbar {
-    width: 6px;
-}
-.teacher-modal__body::-webkit-scrollbar-track {
-    background: #F1F5F9;
-}
-.teacher-modal__body::-webkit-scrollbar-thumb {
-    background: #CBD5E1;
-    border-radius: 3px;
 }
 
 /* Ліва колонка: тільки якісний великий портрет */
@@ -742,18 +701,14 @@ html.dark .team-card:hover .name-patronymic {
 }
 
 /* Темна тема для модального вікна викладача */
-html.dark .teacher-modal__backdrop {
-    background: rgba(0, 0, 0, 0.8);
-}
-
 html.dark .teacher-modal__window {
-    background: #161A17;
+    background: var(--surface-card);
     box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 html.dark .teacher-modal__close-btn {
-    background: #222723;
-    border-color: rgba(255, 255, 255, 0.14);
+    background: var(--surface-elevated);
+    border-color: var(--border-strong);
     color: #D1D5DB;
 }
 
@@ -772,7 +727,7 @@ html.dark .teacher-modal__prog-tag {
 
 html.dark .teacher-modal__name,
 html.dark .teacher-modal__dossier-title {
-    color: #F3F4F6;
+    color: var(--color-text-main);
 }
 
 html.dark .teacher-modal__dossier-title {
@@ -792,12 +747,4 @@ html.dark .teacher-modal__discipline-pill {
     background: rgba(167, 139, 250, 0.14);
     border-color: rgba(167, 139, 250, 0.3);
     color: #DDD6FE;
-}
-
-html.dark .teacher-modal__body::-webkit-scrollbar-track {
-    background: #141815;
-}
-
-html.dark .teacher-modal__body::-webkit-scrollbar-thumb {
-    background: #2C332E;
 }

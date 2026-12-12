@@ -52,3 +52,49 @@ ol {
     list-style: none;
 }
 
+/* Доступність: посилання швидкого переходу до основного вмісту */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 100001;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: var(--color-design);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* Помітний фокус лише при навігації з клавіатури */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--color-design);
+    outline-offset: 2px;
+}
+
+/* Підтримка режиму зменшеного руху (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
