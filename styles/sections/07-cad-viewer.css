@@ -486,3 +486,60 @@
     }
 }
 
+/* ==========================================================================
+   Темна тема (Dark Theme) для Секції 07 (3D CAD Viewer)
+   ========================================================================== */
+html.dark .cad-viewport-card {
+    background-color: #181722;
+    outline-color: rgba(167, 139, 250, 0.22);
+}
+
+html.dark .cad-viewport-card:hover {
+    outline-color: var(--color-design);
+    box-shadow: 0 12px 40px rgba(167, 139, 250, 0.22);
+}
+
+html.dark .cad-viewport-header {
+    background: linear-gradient(to bottom, rgba(24, 23, 34, 0.92), rgba(24, 23, 34, 0));
+}
+
+html.dark .cad-viewport-footer-bar {
+    background: linear-gradient(to top, rgba(24, 23, 34, 0.95) 75%, rgba(24, 23, 34, 0));
+}
+
+html.dark .cad-viewport-hint {
+    background: rgba(30, 35, 31, 0.88);
+    border-color: rgba(167, 139, 250, 0.25);
+    color: var(--color-text-muted);
+}
+
+html.dark .cad-btn-nav {
+    background-color: #1E231F;
+    border-color: var(--color-border);
+    color: var(--color-text-main);
+}
+
+html.dark .cad-btn-nav:hover {
+    background-color: #282E29;
+    border-color: var(--color-design);
+    color: var(--color-design);
+}
+
+html.dark .cad-model-btn {
+    background-color: #1A1E1B;
+}
+
+html.dark .cad-model-btn:hover {
+    background-color: rgba(167, 139, 250, 0.14);
+}
+
+html.dark .cad-model-btn--active {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+    border-color: #A78BFA;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+
+html.dark .cad-loading-overlay {
+    background: rgba(18, 21, 19, 0.88);
+}
+

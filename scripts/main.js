@@ -15,6 +15,7 @@ import { initCadViewer } from './modules/07-cad-viewer.js';
 import { initCareers } from './modules/08-careers.js';
 import { initWorkSpheres } from './modules/09-work-spheres.js';
 import { initAdmission } from './modules/10-admission.js';
+import { initThemes } from './modules/themes.js';
 
 /**
  * Ініціалізація всіх модулів інтерфейсу та блоків сайту
@@ -22,6 +23,7 @@ import { initAdmission } from './modules/10-admission.js';
 function initApp() {
     // 1. Головна навігаційна шапка (Scroll-spy та переходи 01-10)
     initSiteHeader();
+    initThemes();
 
     // 2. Ініціалізація 10 логічних секцій сайту
     initHero();

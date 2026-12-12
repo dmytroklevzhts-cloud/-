@@ -5,6 +5,49 @@
  */
 
 export function initCadViewer() {
+    const section7 = document.getElementById("section-7");
+    if (!section7) return;
+
+    let initialized = false;
+
+    function startViewer() {
+        if (initialized) return;
+        initialized = true;
+        initCadViewerInternal();
+    }
+
+    // Відкладений старт через IntersectionObserver
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    observer.disconnect();
+                    startViewer();
+                }
+            });
+        }, {
+            rootMargin: "400px 0px",
+            threshold: 0.01
+        });
+
+        observer.observe(section7);
+
+        // Якщо перехід відбувся за прямим хешем
+        if (window.location.hash === "#section-7") {
+            startViewer();
+        }
+
+        // Або якщо клікнули по навігаційній пігулці 07
+        const pill7 = document.querySelector(".site-header__pill[data-section='section-7']");
+        if (pill7) {
+            pill7.addEventListener("click", () => startViewer(), { once: true });
+        }
+    } else {
+        startViewer();
+    }
+}
+
+function initCadViewerInternal() {
     // 8 студентських 3D-робіт
     const CAD_MODELS = [
         {

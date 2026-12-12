@@ -18,10 +18,21 @@
     transition: background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), height var(--transition-fast);
 }
 
+html.dark .site-header {
+    background: rgba(17, 20, 18, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .site-header--scrolled {
     background: rgba(250, 250, 247, 0.98);
     box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06);
     border-color: rgba(217, 221, 213, 1);
+}
+
+html.dark .site-header--scrolled {
+    background: rgba(17, 20, 18, 0.98);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.45);
+    border-color: rgba(255, 255, 255, 0.1);
 }
 
 .site-header__container {
@@ -62,7 +73,13 @@
     background: #FFFFFF;
     border: 1px solid rgba(0, 0, 0, 0.08);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+html.dark .site-header__logo-wrap {
+    background: #222723;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .site-header__brand:hover .site-header__logo-wrap {
@@ -90,12 +107,24 @@
     line-height: 1.25;
 }
 
+
+html.dark .site-header__title {
+    color: var(--color-text-main-dark);
+}
+
+
+
+
 .site-header__subtitle {
     font-size: 12px;
     font-weight: 500;
     color: var(--color-text-muted);
     letter-spacing: 0.04em;
     text-transform: uppercase;
+}
+
+html.dark .site-header__subtitle {
+    color: var(--color-text-muted-dark);
 }
 
 /* 2. Центральна частина: Пігулки секцій 01-10 */
@@ -115,6 +144,12 @@
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
+html.dark .site-header__pills-bar {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.02);
+}
+
 .site-header__pill {
     position: relative;
     width: 42px;
@@ -132,6 +167,11 @@
     transition: all var(--transition-fast);
 }
 
+html.dark .site-header__pill {
+    color: var(--color-text-muted-dark);
+}
+
+
 .site-header__pill:hover {
     background-color: var(--color-design-light);
     color: var(--color-design);
@@ -144,6 +184,12 @@
     font-weight: 600;
     box-shadow: 0 2px 10px rgba(100, 83, 163, 0.35);
     transform: translateY(0);
+}
+
+html.dark .site-header__pill--active {
+    background-color: #7C3AED !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 12px rgba(139, 92, 246, 0.45);
 }
 
 /* Спливаюча підказка над пігулкою при наведенні */
@@ -214,12 +260,16 @@
     color: var(--color-text-main);
 }
 
+html.dark .site-header__current-title {
+    color: var(--color-text-main-dark);
+}
+
 .site-header__next-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 7px 15px;
-    background: #FFFFFF;
+    background: var(--color-bg-white);
     border: 1px solid var(--color-border);
     border-radius: 8px;
     color: var(--color-text-main);
@@ -230,11 +280,23 @@
     transition: all var(--transition-fast);
 }
 
+html.dark .site-header__next-btn {
+    background: #1E231F;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #E6EAE7;
+}
+
 .site-header__next-btn:hover {
     background: var(--color-design-light);
     border-color: var(--color-design);
     color: var(--color-design);
     transform: translateY(-1px);
+}
+
+html.dark .site-header__next-btn:hover {
+    background: rgba(167, 139, 250, 0.16);
+    border-color: var(--color-design);
+    color: #C4B5FD;
 }
 
 .site-header__next-arrow {
@@ -245,6 +307,100 @@
 
 .site-header__next-btn:hover .site-header__next-arrow {
     transform: translateY(2px);
+}
+
+.site-header__theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-main);
+    cursor: pointer;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.site-header__theme-toggle:hover {
+    background: var(--color-design-light);
+    border-color: var(--color-design);
+    color: var(--color-design);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(100, 83, 163, 0.15);
+}
+
+.site-header__theme-toggle:active {
+    transform: scale(0.92);
+}
+
+/* Базові стилі для обох іконок */
+.site-header__theme-toggle .theme-icon {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 50%;
+    left: 50%;
+    transform-origin: center center;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Світла тема (за замовчуванням): видимий місяць, приховане сонце */
+.site-header__theme-toggle .theme-icon--moon {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+}
+
+.site-header__theme-toggle .theme-icon--sun {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(90deg) scale(0.2);
+}
+
+/* Темна тема (.dark на :root / html / body або [data-theme="dark"]): сонце з м’яким сяйвом */
+:root.dark .site-header__theme-toggle,
+html.dark .site-header__theme-toggle,
+.dark .site-header__theme-toggle,
+[data-theme="dark"] .site-header__theme-toggle {
+    background: #1E211E;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #FBBF24;
+}
+
+:root.dark .site-header__theme-toggle:hover,
+html.dark .site-header__theme-toggle:hover,
+.dark .site-header__theme-toggle:hover,
+[data-theme="dark"] .site-header__theme-toggle:hover {
+    background: #282C27;
+    border-color: #FBBF24;
+    color: #FCD34D;
+
+}
+
+:root.dark .site-header__theme-toggle .theme-icon--moon,
+html.dark .site-header__theme-toggle .theme-icon--moon,
+.dark .site-header__theme-toggle .theme-icon--moon,
+[data-theme="dark"] .site-header__theme-toggle .theme-icon--moon {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-90deg) scale(0.2);
+}
+
+:root.dark .site-header__theme-toggle .theme-icon--sun,
+html.dark .site-header__theme-toggle .theme-icon--sun,
+.dark .site-header__theme-toggle .theme-icon--sun,
+[data-theme="dark"] .site-header__theme-toggle .theme-icon--sun {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
 }
 
 .btn-header-cta-fixed {
@@ -267,6 +423,17 @@
     background-color: var(--color-design-hover);
     transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(100, 83, 163, 0.35);
+}
+
+html.dark .btn-header-cta-fixed {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.35);
+}
+
+html.dark .btn-header-cta-fixed:hover {
+    background-color: #6D28D9;
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.5);
 }
 
 .btn-header-cta-fixed .arrow {
@@ -547,6 +714,17 @@
         font-size: 12px;
     }
 
+    .site-header__theme-toggle {
+        width: 34px;
+        height: 34px;
+        min-height: 34px;
+    }
+
+    .site-header__theme-toggle svg {
+        width: 15px;
+        height: 15px;
+    }
+
     .site-header__pills-bar {
         gap: 3px;
         padding: 2px 4px;
@@ -591,6 +769,17 @@
         padding: 0 8px;
         font-size: 11px;
         gap: 4px;
+    }
+
+    .site-header__theme-toggle {
+        width: 30px;
+        height: 30px;
+        min-height: 30px;
+    }
+
+    .site-header__theme-toggle svg {
+        width: 13px;
+        height: 13px;
     }
 
     .btn-header-cta-fixed .arrow {

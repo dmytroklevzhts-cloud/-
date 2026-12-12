@@ -1052,3 +1052,169 @@
         font-size: 18px;
     }
 }
+
+/* ==========================================================================
+   Темна тема (Dark Theme) для Секції 05 (Practice & Modal)
+   ========================================================================== */
+html.dark .wave-filters {
+    background: #1A1E1B;
+    border-color: var(--color-border);
+}
+
+html.dark .wave-filter-btn {
+    background: #222723;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-muted);
+}
+
+html.dark .wave-filter-btn:hover {
+    color: var(--color-text-main);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+html.dark .wave-filter-btn--active {
+    background: var(--color-design);
+    border-color: var(--color-design);
+    color: #111412;
+}
+
+html.dark .wave-vignette--left {
+    background: linear-gradient(to right,
+            #161A17 0%,
+            rgba(22, 26, 23, 0.95) 25%,
+            rgba(22, 26, 23, 0.5) 65%,
+            rgba(22, 26, 23, 0) 100%);
+}
+
+html.dark .wave-vignette--right {
+    background: linear-gradient(to left,
+            #161A17 0%,
+            rgba(22, 26, 23, 0.95) 25%,
+            rgba(22, 26, 23, 0.5) 65%,
+            rgba(22, 26, 23, 0) 100%);
+}
+
+html.dark .wave-card {
+    background: #1E231F;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .wave-card--design:hover,
+html.dark .wave-card--design.is-active {
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: 0 22px 52px rgba(167, 139, 250, 0.22), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .wave-card--software:hover,
+html.dark .wave-card--software.is-active {
+    border-color: rgba(52, 211, 153, 0.55);
+    box-shadow: 0 22px 52px rgba(52, 211, 153, 0.22), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .wave-card__media {
+    background: #141815;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .wave-card__year,
+html.dark .wave-card__zoom-hint {
+    background: rgba(24, 28, 25, 0.9);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #E5E7EB;
+}
+
+html.dark .wave-card--common .wave-card__tag,
+html.dark .practice-modal__tag--common {
+    color: #60A5FA;
+}
+
+html.dark .wave-progress-track {
+    background: #252B26;
+}
+
+/* Темна тема для модального вікна Секції 05 */
+html.dark .practice-modal__backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+html.dark .practice-modal__container {
+    background: #161A17;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .practice-modal__header {
+    background: #1A1E1B;
+    border-bottom-color: var(--color-border);
+}
+
+html.dark .practice-modal__badge--common {
+    background: rgba(255, 255, 255, 0.1);
+    color: #E5E7EB;
+}
+
+html.dark .practice-modal__case-num,
+html.dark .practice-modal__subtitle,
+html.dark .practice-spec-label {
+    color: var(--color-text-muted);
+}
+
+html.dark .btn-modal-nav,
+html.dark .btn-modal-close {
+    background: #222723;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--color-text-main);
+}
+
+html.dark .btn-modal-nav:hover {
+    background: #2C332E;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+html.dark .practice-modal__image-wrap {
+    border-color: var(--color-border);
+}
+
+html.dark .practice-spec-item,
+html.dark .practice-modal__edit-tip,
+html.dark .practice-tool-pill {
+    background: #1E231F;
+    border-color: var(--color-border);
+    color: var(--color-text-main);
+}
+
+html.dark .practice-spec-value,
+html.dark .practice-modal__title,
+html.dark .practice-detail-heading {
+    color: var(--color-text-main);
+}
+
+html.dark .practice-detail-text,
+html.dark .practice-tasks-list li {
+    color: #C7CCC8;
+}
+
+html.dark .wave-nav-controls {
+    background: #1A1E1B;
+    border-color: var(--color-border);
+}
+
+html.dark .btn-wave-nav {
+    background: #222723;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--color-text-main);
+}
+
+html.dark .btn-wave-nav:hover {
+    background: #7C3AED;
+    border-color: #7C3AED;
+    color: #FFFFFF;
+}
+
+html.dark .practice-modal__body::-webkit-scrollbar-track {
+    background: #141815;
+}
+
+html.dark .practice-modal__body::-webkit-scrollbar-thumb {
+    background: #2C332E;
+}

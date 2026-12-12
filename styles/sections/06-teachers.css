@@ -699,3 +699,105 @@
         height: 220px;
     }
 }
+
+/* ==========================================================================
+   Темна тема (Dark Theme) для Секції 06 (Teachers)
+   ========================================================================== */
+html.dark .team-card {
+    background: #1A1E1B;
+    border-color: var(--color-border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .team-card:hover {
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow: 0 14px 28px rgba(167, 139, 250, 0.22), 0 0 0 1px rgba(167, 139, 250, 0.25);
+}
+
+html.dark .team-card__photo-wrap {
+    background: #141815;
+}
+
+html.dark .team-card__body {
+    background: #1A1E1B;
+    border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .name-last {
+    color: #F3F4F6;
+}
+
+html.dark .name-first,
+html.dark .name-patronymic {
+    color: #9DA6A0;
+}
+
+html.dark .team-card:hover .name-last {
+    color: #C4B5FD;
+}
+
+html.dark .team-card:hover .name-first,
+html.dark .team-card:hover .name-patronymic {
+    color: #A78BFA;
+}
+
+/* Темна тема для модального вікна викладача */
+html.dark .teacher-modal__backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+html.dark .teacher-modal__window {
+    background: #161A17;
+    box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+html.dark .teacher-modal__close-btn {
+    background: #222723;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #D1D5DB;
+}
+
+html.dark .teacher-modal__portrait-wrap {
+    background: #141815;
+    border-color: var(--color-border);
+}
+
+html.dark .teacher-modal__intro {
+    border-bottom-color: var(--color-border);
+}
+
+html.dark .teacher-modal__prog-tag {
+    color: #C4B5FD;
+}
+
+html.dark .teacher-modal__name,
+html.dark .teacher-modal__dossier-title {
+    color: #F3F4F6;
+}
+
+html.dark .teacher-modal__dossier-title {
+    text-decoration-color: rgba(255, 255, 255, 0.22);
+}
+
+html.dark .teacher-modal__position,
+html.dark .teacher-modal__dossier-text {
+    color: #C7CCC8;
+}
+
+html.dark .teacher-modal__dossier-item {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .teacher-modal__discipline-pill {
+    background: rgba(167, 139, 250, 0.14);
+    border-color: rgba(167, 139, 250, 0.3);
+    color: #DDD6FE;
+}
+
+html.dark .teacher-modal__body::-webkit-scrollbar-track {
+    background: #141815;
+}
+
+html.dark .teacher-modal__body::-webkit-scrollbar-thumb {
+    background: #2C332E;
+}

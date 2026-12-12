@@ -7,7 +7,9 @@
 :root {
     /* Colors - Brand & Accents */
     --color-text-main: #202622;
+    --color-text-main-dark: #c7c7c7;
     --color-text-muted: #68706A;
+    --color-text-muted-dark: #8c948e;
     --color-border: #D9DDD5;
 
     /* Theme - Design Program (Purple / Amethyst) */
@@ -28,7 +30,7 @@
 
     /* Typography */
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    
+
     /* Font Sizes */
     --font-size-hero: 108px;
     --font-size-h1: 66px;
@@ -55,6 +57,29 @@
     --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
     --shadow-hover: 0 8px 30px rgba(100, 83, 163, 0.12);
+}
+
+/* Темна тема */
+html.dark {
+    --color-text-main: #F3F4F6;
+    --color-text-muted: #9DA6A0;
+    --color-border: rgba(255, 255, 255, 0.08);
+
+    --color-design: #A78BFA;
+    --color-design-light: rgba(167, 139, 250, 0.14);
+    --color-design-hover: #8B5CF6;
+
+    --color-software: #34D399;
+    --color-software-light: rgba(52, 211, 153, 0.14);
+    --color-software-hover: #10B981;
+
+    --color-bg-page: #121513;
+    --color-bg-white: #161A17;
+    --color-bg-neutral: #1E231F;
+    --color-bg-neutral-light: #1A1E1B;
+
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 8px 30px rgba(167, 139, 250, 0.22);
 }
 
 /* Responsive Custom Properties for Breakpoints */
@@ -140,5 +165,3 @@
         --header-height: 84px;
     }
 }
-
-

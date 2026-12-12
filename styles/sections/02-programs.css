@@ -538,3 +538,114 @@
     }
 }
 
+/* ==========================================================================
+   Темна тема (Dark Theme) для Секції 02
+   ========================================================================== */
+html.dark .section2-card--purple {
+    background: linear-gradient(150deg, #1A1E1B 0%, #201C2B 50%, #262036 100%);
+    border-color: rgba(167, 139, 250, 0.25);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .section2-card--purple:hover {
+    box-shadow: 0 20px 42px -12px rgba(167, 139, 250, 0.25);
+    border-color: var(--color-design);
+}
+
+html.dark .section2-card--green {
+    background: linear-gradient(150deg, #1A1E1B 0%, #19241E 50%, #1B2C23 100%);
+    border-color: rgba(52, 211, 153, 0.25);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .section2-card--green:hover {
+    box-shadow: 0 20px 42px -12px rgba(52, 211, 153, 0.25);
+    border-color: var(--color-software);
+}
+
+html.dark .section2-card__meta-code {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-muted);
+}
+
+html.dark .section2-card__budget {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #E6EAE7;
+    box-shadow: none;
+}
+
+html.dark .section2-card__illustration {
+    mix-blend-mode: normal;
+}
+
+html.dark .section2-block-label {
+    color: var(--color-text-muted);
+}
+
+html.dark .stack-box--purple {
+    background: rgba(167, 139, 250, 0.08);
+    border-color: rgba(167, 139, 250, 0.2);
+}
+
+html.dark .stack-box--purple .stack-box__tools {
+    color: #D4CFE8;
+}
+
+html.dark .stack-box--green {
+    background: rgba(52, 211, 153, 0.08);
+    border-color: rgba(52, 211, 153, 0.2);
+}
+
+html.dark .stack-box--green .stack-box__tools {
+    color: #C7E3D7;
+}
+
+html.dark .career-chip {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: var(--color-text-main);
+}
+
+html.dark .career-chip:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .section2-card__footer {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .practice-pill {
+    color: #111412;
+}
+
+html.dark .section2-card__action--purple {
+    background: rgba(167, 139, 250, 0.14);
+}
+
+html.dark .section2-card__action--purple:hover {
+    background: rgba(167, 139, 250, 0.24);
+}
+
+html.dark .section2-card__action--green {
+    background: rgba(52, 211, 153, 0.14);
+}
+
+html.dark .section2-card__action--green:hover {
+    background: rgba(52, 211, 153, 0.24);
+}
+
+html.dark .section2-meta-block {
+    background: #1A1E1B;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .section2-meta-pill {
+    background: rgba(255, 255, 255, 0.08);
+    color: #D1D5DB;
+}
+
+html.dark .metric-column__desc {
+    color: var(--color-text-muted);
+}
+

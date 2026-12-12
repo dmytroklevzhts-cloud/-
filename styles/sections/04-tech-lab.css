@@ -2752,3 +2752,439 @@ body.tech-lab-modal-locked {
         margin-bottom: 10px;
     }
 }
+
+/* ==========================================================================
+   Темна тема (Dark Theme) для Секції 04 (Tech Lab)
+   ========================================================================== */
+html.dark .tech-lab-tab {
+    background: #1A1E1B;
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+}
+
+html.dark .tech-lab-tab:hover {
+    background: #232824;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--color-text-main);
+}
+
+html.dark .tech-lab-tab--active {
+    background: #1E2420;
+    border-color: var(--color-software);
+    color: var(--color-text-main);
+    box-shadow: 0 4px 16px rgba(52, 211, 153, 0.14);
+}
+
+html.dark .lab-tab-num {
+    background: rgba(255, 255, 255, 0.08);
+    color: #9DA6A0;
+}
+
+html.dark .lab-tab-text {
+    color: var(--color-text-main);
+}
+
+html.dark .tech-lab-tab--active .lab-tab-num {
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+}
+
+html.dark .tech-lab-tab--active .lab-tab-text {
+    color: #FFFFFF;
+}
+
+html.dark .lab-tab-badge {
+    background: rgba(52, 211, 153, 0.15);
+    border-color: rgba(52, 211, 153, 0.28);
+    color: #6EE7B7;
+}
+
+html.dark .tech-lab-tab--active .lab-tab-badge {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: transparent;
+    color: #FFFFFF;
+}
+
+html.dark .tech-lab-stage,
+html.dark .ai-stage-card {
+    background: #161A17;
+    border-color: var(--color-border);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .lab-toolbar,
+html.dark .tech-lab-canvas-top-bar,
+html.dark .db-er-header,
+html.dark .algo-inspector-head,
+html.dark .ai-inspector-head,
+html.dark .db-info-head {
+    background: #1A1E1B;
+    border-bottom-color: var(--color-border);
+}
+
+html.dark .lab-toolbar-badge,
+html.dark .algo-inspector-badge,
+html.dark .ai-inspector-badge,
+html.dark .db-er-badge,
+html.dark .db-info-badge {
+    background: rgba(52, 211, 153, 0.14);
+    color: #6EE7B7;
+    border-color: rgba(52, 211, 153, 0.28);
+}
+
+html.dark .lab-toolbar-title,
+html.dark .tech-lab-canvas-title,
+html.dark .algo-inspector-title,
+html.dark .ai-inspector-title,
+html.dark .db-info-title,
+html.dark .db-er-active-summary {
+    color: var(--color-text-main);
+}
+
+html.dark .lab-toolbar-desc,
+html.dark .db-er-hint {
+    color: var(--color-text-muted);
+}
+
+html.dark .btn-lab-action,
+html.dark .btn-reg-degree,
+html.dark .btn-er-header-reset,
+html.dark .btn-lab-modal-trigger {
+    background: #222723;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--color-text-main);
+}
+
+html.dark .btn-lab-action:hover,
+html.dark .btn-reg-degree:hover,
+html.dark .btn-er-header-reset:hover,
+html.dark .btn-lab-modal-trigger:hover {
+    background: #2C332E;
+    border-color: var(--color-software);
+    color: #6EE7B7;
+}
+
+html.dark .btn-lab-action--primary {
+    background: var(--color-software);
+    border-color: var(--color-software);
+    color: #111412;
+}
+
+html.dark .btn-lab-action--primary:hover {
+    background: var(--color-software-hover);
+    color: #111412;
+}
+
+html.dark .btn-lab-action--active,
+html.dark .btn-reg-degree--active {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--color-software);
+    color: #6EE7B7;
+}
+
+html.dark .lab-workspace,
+html.dark .lab-content-stage,
+html.dark .db-content-stage {
+    background: #141815;
+}
+
+html.dark .lab-sidebar-tools {
+    background: #181C19;
+    border-right-color: var(--color-border);
+}
+
+html.dark .lab-sidebar-title {
+    color: var(--color-text-muted);
+}
+
+html.dark .lab-tool-btn {
+    background: #1E231F;
+    border-color: var(--color-border);
+    color: var(--color-text-main);
+}
+
+html.dark .lab-tool-btn:hover {
+    background: #252B26;
+    border-color: rgba(52, 211, 153, 0.4);
+}
+
+html.dark .lab-tool-btn--active {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: var(--color-software);
+}
+
+html.dark .lab-tool-btn__title {
+    color: var(--color-text-main);
+}
+
+html.dark .lab-tool-btn__desc {
+    color: var(--color-text-muted);
+}
+
+html.dark .lab-tool-btn--active .lab-tool-btn__title {
+    color: #FFFFFF;
+}
+
+html.dark .db-sidebar-stat-card {
+    background: #1E231F;
+    border-color: var(--color-border);
+}
+
+html.dark .db-stat-info strong {
+    color: var(--color-text-main);
+}
+
+html.dark .db-stat-info span {
+    color: var(--color-text-muted);
+}
+
+html.dark .lab-footer {
+    background: #1A1E1B;
+    border-top-color: var(--color-border);
+}
+
+html.dark .lab-metric-item,
+html.dark .lab-footer-discipline {
+    color: var(--color-text-muted);
+}
+
+html.dark .lab-metric-item strong,
+html.dark .lab-footer-discipline strong,
+html.dark .tech-lab-canvas-metrics strong {
+    color: var(--color-text-main);
+}
+
+html.dark .algo-canvas-panel,
+html.dark .ai-canvas-panel,
+html.dark .db-er-stage {
+    background: #121513;
+}
+
+html.dark .algo-canvas-box,
+html.dark .ai-interactive-canvas-box,
+html.dark .db-er-canvas-container {
+    background: #181C19;
+    border-color: var(--color-border);
+}
+
+html.dark .algo-side-inspector,
+html.dark .ai-side-inspector,
+html.dark .db-info-panel-card {
+    background: #181C19;
+    border-left-color: var(--color-border);
+    border-color: var(--color-border);
+}
+
+html.dark .algo-result-card,
+html.dark .algo-guide-box,
+html.dark .ai-inspector-quick-card,
+html.dark .ai-margin-card,
+html.dark .ai-dist-card,
+html.dark .ai-reg-metric-box {
+    background: #1E231F;
+    border-color: var(--color-border);
+}
+
+html.dark .algo-result-label,
+html.dark .algo-result-sub,
+html.dark .algo-guide-text,
+html.dark .algo-guide-list li,
+html.dark .ai-inspector-quick-desc,
+html.dark .ai-margin-card__body,
+html.dark .ai-margin-list li,
+html.dark .ai-dist-card__header,
+html.dark .ai-reg-metric-box__title {
+    color: var(--color-text-muted);
+}
+
+html.dark .algo-result-val,
+html.dark .algo-guide-title,
+html.dark .algo-result-sub strong,
+html.dark .algo-guide-list li strong,
+html.dark .ai-dist-card__val,
+html.dark .ai-reg-metric-box__value {
+    color: var(--color-text-main);
+}
+
+html.dark .ai-inspector-quick-title,
+html.dark .ai-margin-card__header {
+    color: #C4B5FD;
+}
+
+html.dark .ai-dist-card.is-winner,
+html.dark .ai-reg-metric-box.is-optimal {
+    background: rgba(16, 185, 129, 0.14) !important;
+    border-color: #34D399 !important;
+}
+
+html.dark .ai-dist-card.is-winner .ai-dist-card__header,
+html.dark .ai-dist-card.is-winner .ai-dist-card__val,
+html.dark .ai-reg-metric-box.is-optimal .ai-reg-metric-box__title {
+    color: #6EE7B7;
+}
+
+html.dark .algo-legend-pill,
+html.dark .ai-drag-hint-badge {
+    background: rgba(30, 35, 31, 0.92);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #D1D5DB;
+}
+
+html.dark .algo-legend-pill strong {
+    color: var(--color-text-main);
+}
+
+html.dark .algo-it-callout {
+    background: rgba(167, 139, 250, 0.1);
+    border-color: rgba(167, 139, 250, 0.25);
+    color: #D1D5DB;
+}
+
+html.dark .algo-it-callout strong {
+    color: #DDD6FE;
+}
+
+/* Sorting, BST, Maze */
+html.dark .sorting-bars-container,
+html.dark .bst-traversal-bar,
+html.dark .maze-grid-container {
+    background: #141815;
+    border-color: var(--color-border);
+}
+
+html.dark .sorting-bar-val {
+    color: #9DA6A0;
+}
+
+html.dark .bst-strip-pill {
+    background: #222723;
+    border-color: var(--color-border);
+    color: #D1D5DB;
+}
+
+html.dark .maze-cell {
+    background: #222723;
+    border-color: #2C332E;
+}
+
+html.dark .maze-cell--wall {
+    background: #0B0D0C;
+    border-color: #161A17;
+}
+
+html.dark .maze-cell--visited {
+    background: rgba(167, 139, 250, 0.25);
+}
+
+/* DB ER Cards & Inspector */
+html.dark .db-table-card {
+    background: #1E231F;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .db-card-header {
+    background: #252B26;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .db-card-name {
+    color: var(--color-text-main);
+}
+
+html.dark .db-card-badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: #D1D5DB;
+}
+
+html.dark .db-col-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .db-col-name {
+    color: #E5E7EB;
+}
+
+html.dark .db-col-type {
+    color: #9DA6A0;
+}
+
+html.dark .db-link-badge-rect {
+    fill: #1E231F;
+    stroke: rgba(255, 255, 255, 0.2);
+}
+
+html.dark .db-link-badge-text {
+    fill: #E5E7EB;
+}
+
+html.dark .db-info-title code {
+    background: rgba(255, 255, 255, 0.08);
+    color: #6EE7B7;
+}
+
+html.dark .db-info-desc,
+html.dark .db-info-list li,
+html.dark .db-info-text {
+    color: var(--color-text-muted);
+}
+
+html.dark .db-info-list li strong,
+html.dark .db-info-section-title {
+    color: var(--color-text-main);
+}
+
+html.dark .db-info-rel-pill {
+    background: #222723;
+    border-color: var(--color-border);
+    color: #D1D5DB;
+}
+
+html.dark .db-info-highlight {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.28);
+    color: #D1D5DB;
+}
+
+/* Tech Lab Modal */
+html.dark .tech-lab-modal-backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+html.dark .tech-lab-modal-dialog {
+    background: #161A17;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .tech-lab-modal-header {
+    background: #1A1E1B;
+    border-bottom-color: var(--color-border);
+}
+
+html.dark .tech-lab-modal-title,
+html.dark .tech-lab-modal-section-title {
+    color: var(--color-text-main);
+}
+
+html.dark .tech-lab-modal-close {
+    background: #222723;
+    color: var(--color-text-main);
+}
+
+html.dark .tech-lab-modal-close:hover {
+    background: #2C332E;
+    color: #F87171;
+}
+
+html.dark .modal-db-pill {
+    background: #222723;
+    border-color: var(--color-border);
+    color: #D1D5DB;
+}
+
+html.dark .modal-db-pill:hover,
+html.dark .modal-db-pill.is-active {
+    background: var(--color-software);
+    border-color: var(--color-software);
+    color: #111412;
+}

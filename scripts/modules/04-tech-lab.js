@@ -772,7 +772,7 @@ function initDijkstraView(container) {
                         <div class="algo-guide-title">📊 Найкоротші відстані від Server (A)</div>
                         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px;">
                             ${Object.entries(result.dist).filter(([k]) => k !== 'A').map(([node, d]) => `
-                                <div style="padding: 3px 6px; background: #FFFFFF; border: 1px solid ${result.path.includes(node) ? '#7C3AED' : '#E2E8F0'}; border-radius: 5px; font-size: 11px; text-align: center;">
+                                <div style="padding: 3px 6px; background: var(--color-bg-white); border: 1px solid ${result.path.includes(node) ? 'var(--color-design)' : 'var(--color-border)'}; border-radius: 5px; font-size: 11px; text-align: center;">
                                     <strong>${node}:</strong> ${d !== Infinity ? d : '∞'}
                                 </div>
                             `).join('')}
@@ -1150,7 +1150,7 @@ function initBstView(container) {
 
                         <!-- Нижня стрічка сортованого масиву -->
                         <div class="bst-traversal-bar">
-                            <span style="font-size: 10px; font-weight: 800; color: #475569; white-space: nowrap;">
+                            <span style="font-size: 10px; font-weight: 800; color: var(--color-text-muted); white-space: nowrap;">
                                 ${bstTraversalName}:
                             </span>
                             ${bstTraversalPills.map(val => `
@@ -2468,7 +2468,7 @@ function renderKMeansAdvanced(container) {
                                     <g class="ai-svg-node-draggable" data-type="point" data-idx="${idx}">
                                         ${isSelected ? `<circle cx="${p.x}" cy="${p.y}" r="16" fill="none" stroke="${clusterCol}" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"><animateTransform attributeName="transform" type="rotate" from="0 ${p.x} ${p.y}" to="360 ${p.x} ${p.y}" dur="4s" repeatCount="indefinite"/></circle>` : ''}
                                         <circle cx="${p.x}" cy="${p.y}" r="${isSelected ? '9' : '7.5'}" fill="${clusterCol}" stroke="#FFFFFF" stroke-width="2.5" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.15))" />
-                                        <text x="${p.x}" y="${p.y - 12}" font-size="11" font-weight="800" fill="#475569" text-anchor="middle">P${idx + 1}</text>
+                                        <text x="${p.x}" y="${p.y - 12}" font-size="11" font-weight="800" fill="var(--color-text-muted)" text-anchor="middle">P${idx + 1}</text>
                                     </g>
                                 `;
     }).join('')}
@@ -3016,10 +3016,10 @@ function getSvgCoords(svg, evt) {
 function renderSvgGrid(w, h) {
     let lines = '';
     for (let x = 40; x < w; x += 40) {
-        lines += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#F1F5F9" stroke-width="1" />`;
+        lines += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="var(--color-border)" stroke-width="1" />`;
     }
     for (let y = 30; y < h; y += 30) {
-        lines += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#F1F5F9" stroke-width="1" />`;
+        lines += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="var(--color-border)" stroke-width="1" />`;
     }
     return lines;
 }

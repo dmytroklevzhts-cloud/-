@@ -828,3 +828,121 @@
     }
 }
 
+/* ==========================================================================
+   Темна тема (Dark Theme) для Секції 03
+   ========================================================================== */
+html.dark .deck-card {
+    background: #1E231F;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .showcase-info-card {
+    background: #1A1E1B;
+    border-color: var(--color-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .showcase-active-desc {
+    color: #C7CCC8;
+}
+
+html.dark .showcase-tech-tag {
+    background: rgba(167, 139, 250, 0.12);
+    border-color: rgba(167, 139, 250, 0.25);
+}
+
+html.dark .showcase-selector-btn {
+    background-color: #1A1E1B;
+    border-color: var(--color-border);
+}
+
+html.dark .showcase-selector-btn:hover {
+    background-color: #232824;
+    border-color: var(--color-design);
+}
+
+html.dark .showcase-selector-btn .btn-num {
+    color: #9DA6A0;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .showcase-selector-btn.showcase-selector-btn--active {
+    box-shadow: 0 4px 14px rgba(167, 139, 250, 0.25);
+}
+
+html.dark .showcase-selector-btn.showcase-selector-btn--active .btn-num {
+    color: var(--color-design);
+    background: #111412;
+}
+
+html.dark .showcase-selector-btn.showcase-selector-btn--active .btn-name {
+    color: #111412;
+}
+
+html.dark .btn-showcase-nav {
+    background: #1A1E1B;
+    border-color: var(--color-border);
+    color: var(--color-text-main);
+}
+
+html.dark .showcase-counter-badge {
+    background: rgba(167, 139, 250, 0.14);
+}
+
+/* Темна тема для модального вікна */
+html.dark .showcase-modal__overlay {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+html.dark .showcase-modal__container {
+    background: #161A17;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.dark .showcase-modal__header {
+    background: #1A1E1B;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .showcase-modal__title {
+    color: #F3F4F6;
+}
+
+html.dark .showcase-modal__subtitle {
+    color: #9DA6A0;
+}
+
+html.dark .modal-frame-badge {
+    color: #E5E7EB;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .btn-modal-action {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: #222723;
+    color: #E5E7EB;
+}
+
+html.dark .btn-modal-action:hover {
+    background: #2C332E;
+}
+
+html.dark .modal-zoom-val {
+    color: #C7CCC8;
+}
+
+html.dark .btn-modal-close {
+    background: #222723;
+    color: #E5E7EB;
+}
+
+html.dark .btn-modal-close:hover {
+    background: #2C332E;
+    color: #F87171;
+}
+
+html.dark .showcase-modal__body {
+    background: #0F1210;
+}
+
